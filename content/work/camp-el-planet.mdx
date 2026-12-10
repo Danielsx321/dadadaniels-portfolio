@@ -1,0 +1,40 @@
+---
+title: "Camp El Planet rebuild"
+client: "Camp El Planet"
+lane: "wordpress"
+tag: "Rebuild + migration"
+summary: "A heavy six-language Elementor site rebuilt as a lean 8-page Kadence site, with every old address redirected and tested before go-live."
+role: "Full rebuild on Kadence, redirects, backups and go-live (not the original build)"
+stack: ["WordPress", "Kadence", "Yoast Premium", "WP Rocket", "Wordfence"]
+liveUrl: "https://www.campelplanet.com"
+year: 2026
+order: 11
+metrics:
+  - label: "Phone PageSpeed"
+    value: "68-85 to 96-99"
+    source: "PageSpeed Insights on the main pages, old live site and new live site, Nov 2026"
+  - label: "Old addresses redirected and tested"
+    value: "136"
+    source: "301 redirect map, every address tested one by one at go-live, Nov 2026"
+  - label: "Homepage weight on phones"
+    value: "1.4 MB to 0.5 MB"
+    source: "PageSpeed Insights before and after, Nov 2026"
+thumb: "/work/camp-el-planet.jpg"
+hero: "/work/camp-el-planet-desktop.jpg"
+---
+
+## The problem
+
+Camp El Planet rents a private group venue on the Costa Blanca in Spain. The site ran on Elementor Pro and WPML in six languages, 139 addresses in the sitemap, and it was heavy and slow on phones. The owner wanted a lean English site that loads fast and is easy to keep.
+
+## What I did
+
+- Rebuilt it as an 8-page Kadence site on core blocks, on staging first. The owner approved it with "absolutely perfect, not sure I want to touch anything".
+- Took full backups of the old live site and the staging site, and tested them before the move.
+- Redirected all 136 old addresses with 301s: 119 language pages to the homepage at the owner's choice, 17 English pages to the closest new page, plus a catch-all for old language links. Each one tested.
+- Checked 51 links and files, the availability calendar and the contact links at 5 screen widths after go-live, and opened the sitemap to Google.
+- Connected Yoast Premium and WP Rocket from the owner's licences and switched Wordfence on.
+
+## Result
+
+Phone PageSpeed went from **68 to 85 before to 96 to 99 after**. The main image on phones now shows in about 2 seconds instead of 3.8 to 6.0, the Group Accommodation page no longer jumps while loading (layout shift 0.204 to 0), and the homepage on phones dropped from **1.4 MB to 0.5 MB**. The owner got a go-live report and a guide in Word.

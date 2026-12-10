@@ -1,0 +1,39 @@
+---
+title: "toprofs in 7 languages"
+client: "toprofs"
+lane: "wordpress"
+tag: "Multilingual"
+summary: "A live tutoring marketplace moved from a cookie translator to WPML in 7 languages, each with its own address, and made fast in every one."
+role: "Translation move, bug fixes, speed and multilingual SEO on an existing marketplace (not the original build)"
+stack: ["WordPress", "Tuturn", "WPML", "WooCommerce", "Stripe", "IONOS"]
+liveUrl: "https://www.toprofs.com/"
+year: 2026
+order: 23
+metrics:
+  - label: "Subject name translations moved in or added"
+    value: "9,560"
+    source: "WPML string and term counts after the move, Nov 2026"
+  - label: "First byte, every country and language page"
+    value: "4.7-8.9 s to 0.6-0.7 s"
+    source: "Response times before and after the page cache, Nov 2026"
+  - label: "Translated pages, mobile PageSpeed"
+    value: "31-41 to 64-71"
+    source: "PageSpeed Insights before and after the redirect change, Nov 2026"
+thumb: "/work/toprofs.jpg"
+---
+
+## The problem
+
+toprofs is a tutoring marketplace in Madrid on WordPress with the Tuturn theme, WooCommerce and Stripe. Its 7 languages came from a cookie-based translator, so every language shared one address, pages reloaded on each visit, and Google could not see the translations.
+
+## What I did
+
+- Moved the live site to WPML in 7 languages, each with its own address (/fr/, /es/ and so on). Moved in or added 9,560 subject name translations plus 270 FAQ, 168 blog and 72 email translation sets, with tutor profiles, bookings and reviews linked in every language.
+- Stopped the "double bounce" reload on every visit, and fixed a German-language crash, a classroom page crash and tutor sign-ups saved in the wrong language.
+- Moved staging to live with email, live Stripe and backups restored.
+- Switched on hreflang for all 7 languages plus a default, translated 132 meta descriptions and 24 page titles, and limited the browser-language redirect to English pages.
+- Worked through 6 rounds of the client's test reports on the live site, including a tutor availability table that only read the first and last slot (20 of 120 tutors corrected), and wrote a handover guide for adding languages.
+
+## Result
+
+First byte on every country and language page went from **4.7 to 8.9 seconds down to 0.6 to 0.7**. On translated pages, first paint on a phone went from **9.8 s to 3.0 s** and mobile PageSpeed from 31 to 41 up to 64 to 71.

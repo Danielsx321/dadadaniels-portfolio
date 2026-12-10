@@ -1,0 +1,36 @@
+---
+title: "Phishing blocklist removal"
+client: "Care services website, US"
+lane: "wordpress"
+tag: "Security"
+summary: "Security vendors flagged a care services site for phishing. Found the hidden redirector the host scan missed, removed it and got the site cleared."
+role: "Malware removal and blocklist clean-up on an existing site, for a web agency (not the original build)"
+stack: ["WordPress", "HostGator", "VirusTotal", "Sucuri", "PhishTank"]
+year: 2026
+order: 22
+metrics:
+  - label: "VirusTotal vendors flagging the site"
+    value: "11 of 91 to 1 of 92"
+    source: "VirusTotal report before and after the removal requests, Oct 2026"
+  - label: "Vendors and blocklists cleared"
+    value: "17 of 18"
+    source: "Vendor and blocklist checks after the requests, Oct 2026"
+  - label: "Sucuri security rating"
+    value: "E to B"
+    source: "Sucuri SiteCheck before and after, Oct 2026"
+thumb: "/work/care-services-phishing-cleanup.jpg"
+---
+
+## The problem
+
+A web agency's client, a US care services business on WordPress at HostGator, was flagged for phishing by security vendors. The host's own scans had found nothing.
+
+## What I did
+
+- Found a plain-HTML phishing redirector hidden in a fake "wp-inlcudes" folder (one letter off the real one), which the host scans had missed, and removed it.
+- Checked all 21,287 files on the site for anything else.
+- Filed removal requests with every vendor and blocklist that listed the site.
+
+## Result
+
+VirusTotal went from **11 of 91 vendors flagging the site to 1 of 92**, with 17 of 18 vendors and blocklists cleared. Google Safe Browsing stayed clean throughout, the Sucuri rating went from E to B and off its blacklist, the PhishTank entry was marked offline and Cisco Umbrella now allows the site.

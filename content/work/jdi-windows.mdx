@@ -1,0 +1,40 @@
+---
+title: "JDI Windows blocklist removal"
+client: "JDI Windows"
+lane: "wordpress"
+tag: "Security"
+summary: "Antivirus users were blocked from the homepage. Proved the site clean, traced the listing to 2019 documents and got every vendor to clear it."
+role: "Security audit, blocklist removal and hardening on an existing site (not the original build)"
+stack: ["WordPress", "WP Engine", "VirusTotal", "Norton Safe Web", "FortiGuard"]
+liveUrl: "https://jdiwindows.com"
+year: 2026
+order: 12
+metrics:
+  - label: "VirusTotal vendors flagging the domain"
+    value: "2 of 92 to 0 of 92"
+    source: "VirusTotal domain report before and after the removal requests, Nov 2026"
+  - label: "Norton Safe Web rating"
+    value: "Warning to Safe"
+    source: "Norton Safe Web, within 48 hours of the request, Nov 2026"
+  - label: "FortiGuard category"
+    value: "Malicious to Business"
+    source: "FortiGuard re-rating, within an hour of the request, Nov 2026"
+thumb: "/work/jdi-windows.jpg"
+hero: "/work/jdi-windows-desktop.jpg"
+---
+
+## The problem
+
+JDI Windows installs windows and runs its site on WordPress at WP Engine. Customers using Avast were blocked from the homepage with a "URL:Blacklist" warning, and leads had slowed.
+
+## What I did
+
+- Took a WP Engine restore point, then checked every core file against WordPress checksums, all 19 plugins, the theme, uploads, the database, redirects, scheduled tasks, users and a cloaking test. Googlebot, a normal browser and a visitor arriving from Google all saw the same clean page.
+- Traced the listing to 41 Word documents from 2019 and 2020 that had used the domain as a download point while it sat on an old, hacked server, still being rescanned by vendors in 2026.
+- Removed an old config copy holding the database password and an API key in a public folder, file manager leftovers and old backups. Updated two plugins, removed two inactive ones, and exported then dropped 40 unused tables.
+- Filed removal requests with the root cause and evidence, vendor by vendor.
+- Hardened the site in one small plugin that can be undone by deleting one file: XML-RPC blocked, the public admin list hidden, author names removed from embed data and five security headers added. Pages, the contact form, call tracking and search re-tested after.
+
+## Result
+
+VirusTotal went from **2 of 92 vendors flagging the domain to 0 of 92**. FortiGuard re-rated it from Malicious Websites to Business within an hour, and Norton Safe Web (Avast's sister brand) moved from Warning to **Safe** within 48 hours. The client got a before-and-after report per vendor and a checklist for any future block report.

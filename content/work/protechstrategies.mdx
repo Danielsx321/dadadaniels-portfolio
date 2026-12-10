@@ -1,0 +1,40 @@
+---
+title: "ProTechStrategies local SEO and lead tracking"
+client: "ProTechStrategies"
+lane: "full-stack"
+tag: "SEO + tracking"
+summary: "An IT and security firm for law firms that sold nationwide while serving the Hudson Valley and NYC. Moved it local and made every booking and message count."
+role: "Technical and local SEO, GA4 tracking and customer journey changes on an existing coded site (not the original build)"
+stack: ["Cloudflare Workers", "Hashnode", "GitHub", "GA4", "Zoho Bookings", "Zoho Forms"]
+liveUrl: "https://protechstrategies.com"
+year: 2026
+order: 25
+metrics:
+  - label: "Homepage mobile performance"
+    value: "78 to 91"
+    source: "PageSpeed Insights before and after the hero image change, Dec 2026"
+  - label: "Homepage main content on a phone (LCP)"
+    value: "5.0 s to 2.8 s"
+    source: "PageSpeed Insights before and after, Dec 2026"
+  - label: "Automated tests passing"
+    value: "52"
+    source: "Test suite on the final pull request, Dec 2026"
+thumb: "/work/protechstrategies.jpg"
+---
+
+## The problem
+
+ProTechStrategies provides IT and cybersecurity to small law firms in New York. The site is a static site on Cloudflare Workers with a Hashnode blog behind it. Its copy and data said "nationwide" while the business serves the Hudson Valley, Westchester and NYC, Google had crawled two copies of the site, and bookings were not counted anywhere.
+
+## What I did
+
+- Moved the copy, meta descriptions and structured data to the real service area, set it up as a service-area business with no street address, and added a service-area FAQ and Service schema. Every change went through a pull request with tests.
+- Fixed the blog's share image, which the proxy blocked for every post, and redirected the old share-image addresses.
+- Moved booking to Zoho Bookings and built a hidden thank-you page that records one booking in GA4 per visit, tested with a real booking, plus phone and email tap tracking that never sends the number.
+- Found the whole site also served on Cloudflare's alternate ports and every blog post on two hosts, and wrote the exact redirect rule and blog steps for the owner. Connected Bing and mapped US keywords to pages.
+- Reviewed the customer journey in GA4 (Contact was the second most visited page, with no way to ask a question), then added a Zoho contact form with a 24-hour reply promise, put Contact in the main menu, added "book a free review" blocks and "How pricing works" sections, and made sent messages a second GA4 key event.
+- Swapped the 351 KB homepage image for a 37 KB WebP that loads first.
+
+## Result
+
+Bookings and messages now count as **two GA4 key events**, both tested end to end. Homepage mobile performance went from **78 to 91** and the main content on a phone from 5.0 s to 2.8 s, across 5 pull requests with 52 tests passing.
