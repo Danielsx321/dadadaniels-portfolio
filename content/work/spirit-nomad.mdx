@@ -1,0 +1,38 @@
+---
+title: "The Spirit Nomad speed fix"
+client: "The Spirit Nomad"
+lane: "wordpress"
+tag: "Speed"
+summary: "Video and podcast players were loading on every blog post before anyone pressed play. Now they load on the click, with no new plugin."
+role: "Speed work, updates and analytics fixes on two existing blogs (not the original build)"
+stack: ["WordPress", "Elementor", "OceanWP", "Divi", "Cloudways", "GA4"]
+liveUrl: "https://thespiritnomad.com"
+year: 2026
+order: 20
+metrics:
+  - label: "Blog post mobile PageSpeed"
+    value: "46 to 69"
+    source: "PageSpeed Insights on a blog post, before and after, Oct 2026"
+  - label: "Blocking time"
+    value: "750 ms to 60 ms"
+    source: "PageSpeed Insights on the same post, before and after, Oct 2026"
+  - label: "Page weight"
+    value: "3,712 KiB to 1,794 KiB"
+    source: "PageSpeed Insights on the same post, before and after, Oct 2026"
+thumb: "/work/spirit-nomad.jpg"
+hero: "/work/spirit-nomad-desktop.jpg"
+---
+
+## The problem
+
+The Spirit Nomad runs a coaching blog and podcast on WordPress at Cloudways, plus a second blog on Divi. Posts embedded YouTube videos and Apple Podcasts players that loaded in full on every visit, which made the posts slow on phones. The second blog had stopped recording visits in GA4.
+
+## What I did
+
+- Swapped the embeds for click-to-play players with no new plugin: a light preview shows first, and the real player loads only when the visitor presses play.
+- Updated 16 plugins, the theme and WordPress one at a time, with a check after each.
+- On the Divi blog, got GA4 recording again (confirmed in Realtime), restored the sidebar and made the footer load at once.
+
+## Result
+
+A blog post on a phone went from **46 to 69 on PageSpeed**, blocking time from **750 ms to 60 ms**, and page weight from 3,712 KiB to 1,794 KiB.
