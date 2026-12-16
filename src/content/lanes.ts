@@ -44,9 +44,9 @@ export const lanes: LaneContent[] = [
       { name: "Security and malware cleanup", text: "Hacked sites cleaned, hardened and kept updated." },
       { name: "Accessibility", text: "WCAG fixes so every visitor can use the site, including government-level requirements." },
     ],
-    seoTitle: "WordPress Developer for Business Websites and WooCommerce",
+    seoTitle: "Freelance WordPress Developer for Hire",
     seoDescription:
-      "WordPress developer for builds, redesigns, WooCommerce, speed, security and accessibility fixes. Sites that take bookings, donations and payments.",
+      "Freelance WordPress developer for hire: builds, redesigns, WooCommerce, speed fixes and hacked site cleanups. Sites that take bookings, donations and payments.",
     faq: [
       {
         q: "How much does a WordPress project cost?",

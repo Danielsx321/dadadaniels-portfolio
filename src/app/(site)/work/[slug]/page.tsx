@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
   if (!study) return {};
   return {
-    title: study.title,
+    title: study.seoTitle ?? study.title,
     description: study.summary,
     alternates: { canonical: `/work/${study.slug}` },
   };
