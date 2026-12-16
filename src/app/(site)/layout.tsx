@@ -1,3 +1,4 @@
+import { FirstTouchCapture } from "@/components/analytics/first-touch";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -42,6 +43,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <>
+      <FirstTouchCapture />
       <JsonLd data={person} />
       <JsonLd data={service} />
       <SiteNav />
