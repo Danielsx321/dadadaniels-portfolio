@@ -29,6 +29,11 @@ export const metadata: Metadata = {
   },
   description:
     "WordPress sites, web apps and event tech with the bookings, payments and tickets behind them. Built by Daniels, for clients across the US, Europe and Africa.",
+  // Google Search Console ownership tag (URL prefix property). Set GOOGLE_SITE_VERIFICATION in
+  // Vercel to the code from the "HTML tag" method; no tag renders while it is unset.
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
