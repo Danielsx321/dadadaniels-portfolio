@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { laneLabels } from "@/lib/lanes";
 import { topicsForStudy } from "@/content/topics";
 import { TopicLinks } from "@/components/sections/topic-page";
+import { ReviewBlock } from "@/components/sections/review-block";
+import { reviewForStudy } from "@/content/reviews";
 import type { CaseStudy as Study } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-url";
 
@@ -36,6 +38,12 @@ export function CaseStudy({ study, safe = false, next }: { study: Study; safe?: 
     ...(study.year ? [{ label: "Year", value: String(study.year) }] : []),
   ];
   const base = safe ? "/w" : "/work";
+
+  // Split the write-up after its first section, so a call to action can sit mid-page.
+  const headings = [...study.body.matchAll(/^## /gm)].map((m) => m.index);
+  const second = headings[1] ?? -1;
+  const [bodyTop, bodyRest] = second > 0 ? [study.body.slice(0, second), study.body.slice(second)] : [study.body, ""];
+  const review = study.lane === "other" ? undefined : reviewForStudy(study.slug, study.lane, study.tag);
 
   const origin = siteUrl().origin;
   const structured = {
@@ -86,6 +94,18 @@ export function CaseStudy({ study, safe = false, next }: { study: Study; safe?: 
         ))}
       </dl>
 
+      {study.metrics.length > 0 && (
+        <ul aria-label="Results" className="mx-auto mt-10 grid max-w-[980px] gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {study.metrics.map((m) => (
+            <li key={m.label} className="glass rounded-[22px] px-6 py-5">
+              <p className="text-4xl font-semibold tracking-[-0.04em] text-mint-ink">{m.value}</p>
+              <p className="mt-2 text-base">{m.label}</p>
+              <p className="mt-1 text-xs text-subtle">Source: {m.source}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {study.hero && (
         <div className="mx-auto mt-10 max-w-[1100px] overflow-hidden rounded-2xl border border-glass-line bg-surface shadow-[0_40px_120px_--alpha(var(--color-shade)/60%)]">
           <div className="flex items-center gap-2.5 border-b border-glass-line px-3.5 py-2.5">
@@ -111,21 +131,24 @@ export function CaseStudy({ study, safe = false, next }: { study: Study; safe?: 
         </div>
       )}
 
-      {study.metrics.length > 0 && (
-        <ul className="mx-auto mt-10 grid max-w-[980px] gap-3 sm:grid-cols-2">
-          {study.metrics.map((m) => (
-            <li key={m.label} className="glass rounded-[22px] px-6 py-5">
-              <p className="text-5xl font-semibold tracking-[-0.04em] text-mint-ink">{m.value}</p>
-              <p className="mt-2 text-base">{m.label}</p>
-              <p className="mt-1 text-xs text-subtle">Source: {m.source}</p>
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto mt-16 max-w-[720px]">
+        <MDXRemote source={bodyTop} components={mdx} />
+      </div>
+
+      {!safe && (
+        <aside className="mx-auto mt-12 flex max-w-[720px] flex-wrap items-center justify-between gap-4 rounded-[22px] border border-mint-ink/25 bg-mint-ink/5 px-6 py-5">
+          <p className="text-lg font-semibold tracking-[-0.01em]">Same problem on your site? Tell me about it.</p>
+          <Button href="/contact" size="md">
+            Get a quote &rarr;
+          </Button>
+        </aside>
       )}
 
-      <div className="mx-auto mt-16 max-w-[720px]">
-        <MDXRemote source={study.body} components={mdx} />
-      </div>
+      {bodyRest && (
+        <div className="mx-auto mt-12 max-w-[720px]">
+          <MDXRemote source={bodyRest} components={mdx} />
+        </div>
+      )}
 
       {study.gallery.length > 0 && (
         <ul className="mx-auto mt-14 grid max-w-[1100px] gap-4">
@@ -135,6 +158,12 @@ export function CaseStudy({ study, safe = false, next }: { study: Study; safe?: 
             </li>
           ))}
         </ul>
+      )}
+
+      {!safe && review && (
+        <div className="mt-16 -mb-28">
+          <ReviewBlock reviews={[review]} heading={false} />
+        </div>
       )}
 
       <footer className="mx-auto mt-20 flex max-w-[980px] flex-wrap items-center justify-between gap-4 border-t border-glass-line pt-8">

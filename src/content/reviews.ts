@@ -11,6 +11,10 @@ export type Review = {
   source: "Upwork" | "Fiverr";
   date: string;
   lanes: Lane[];
+  /** Case study slugs this review is about. Only set when the match is certain. */
+  studies?: string[];
+  /** Words in a case study tag this review speaks to, for the fallback pick. */
+  fits?: string[];
 };
 
 /**
@@ -29,6 +33,7 @@ export const reviews: Review[] = [
     source: "Upwork",
     date: "2026-09",
     lanes: ["wordpress"],
+    studies: ["caitlin-goes-digital"],
   },
   {
     quote:
@@ -40,6 +45,7 @@ export const reviews: Review[] = [
     source: "Upwork",
     date: "2026-07",
     lanes: ["wordpress"],
+    fits: ["accessibility", "speed"],
   },
   {
     quote:
@@ -73,6 +79,7 @@ export const reviews: Review[] = [
     source: "Upwork",
     date: "2026-09",
     lanes: ["wordpress"],
+    fits: ["security", "recovery", "troubleshooting", "maintenance"],
   },
   {
     quote:
@@ -84,6 +91,7 @@ export const reviews: Review[] = [
     source: "Upwork",
     date: "2025-12",
     lanes: ["wordpress"],
+    fits: ["landing", "seo"],
   },
   {
     quote: "My very very best experience working with any freelancer on the internet.",
@@ -99,4 +107,17 @@ export const reviews: Review[] = [
 
 export function reviewsFor(lane: Lane): Review[] {
   return reviews.filter((r) => r.lanes.includes(lane));
+}
+
+/**
+ * One review for a case study page: the review of that exact project when there is one,
+ * otherwise a review from the same lane (its own project name shows, so it never passes as this one's).
+ */
+export function reviewForStudy(slug: string, lane: Lane, tag: string): Review | undefined {
+  const t = tag.toLowerCase();
+  return (
+    reviews.find((r) => r.studies?.includes(slug)) ??
+    reviews.find((r) => r.lanes.includes(lane) && r.fits?.some((f) => t.includes(f))) ??
+    reviews.find((r) => r.lanes.includes(lane))
+  );
 }
