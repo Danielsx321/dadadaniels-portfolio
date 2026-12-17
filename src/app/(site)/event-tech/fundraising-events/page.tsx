@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <TopicPage slug="fundraising-events">
-      <QrCheckin link={{ href: "/event-tech", label: "See all event tech work and prices" }} />
+      <QrCheckin link={{ href: "/event-tech/eventbrite-alternative", label: "Still deciding? Read when owning your ticketing pays off" }} />
     </TopicPage>
   );
 }
