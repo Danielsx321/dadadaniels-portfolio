@@ -6,6 +6,7 @@ import { getLane, type LaneContent } from "@/content/lanes";
 import { getByLane } from "@/lib/content";
 import { reviewsFor } from "@/content/reviews";
 import { topicsForLane } from "@/content/topics";
+import { articlesForLane } from "@/content/articles";
 import { CtaBlock } from "./cta-block";
 import { EventSpotlight } from "./event-spotlight";
 import { FaqBlock } from "./faq-block";
@@ -34,7 +35,7 @@ export function LanePage({ slug }: { slug: LaneContent["slug"] }) {
             </span>
           </div>
           <div className="mt-6">
-            <TopicLinks items={topicsForLane(slug)} label="Specialist page:" />
+            <TopicLinks items={[...topicsForLane(slug), ...articlesForLane(slug)]} label="Also read:" />
           </div>
         </div>
       </section>

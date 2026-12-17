@@ -276,7 +276,7 @@ export const topics: TopicContent[] = [
     priceNote: "for a cleanup, with a written report of what was found and fixed.",
     seoTitle: "Hacked WordPress Site Repair and Malware Removal",
     seoDescription:
-      "Hacked WordPress site repair: malware removed, redirects and spam pages cleaned, blocklist and browser warnings cleared, and the way in closed so it stays clean.",
+      "Hacked WordPress site repair: malware removed, redirects and spam pages cleaned, blocklist warnings cleared, and the way in closed so it stays clean.",
     primaryCta: { label: "Get help with a hacked site", href: "/contact" },
     audienceHeading: ["Signs your site", "has been hacked"],
     audience: [
