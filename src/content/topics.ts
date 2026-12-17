@@ -24,6 +24,10 @@ export type TopicContent = {
   builds: { name: string; text: string }[];
   /** Heading for the builds grid, as [title, accent]. */
   buildsHeading?: [string, string];
+  /** Heading for the audience row, as [title, accent]. */
+  audienceHeading?: [string, string];
+  /** Main button in the hero. Defaults to "Get a quote". */
+  primaryCta?: { label: string; href: string };
   /** A measured result, shown as a callout. Only numbers with a written source. */
   result?: { figure: string; label: string; text: string; slug?: string };
   proof: { slug: string; note: string }[];
@@ -184,6 +188,77 @@ export const topics: TopicContent[] = [
       {
         q: "How much does it cost?",
         a: "Event systems start at $800 and are scoped per event, in fixed milestones, so you know each price before the work starts.",
+      },
+    ],
+  },
+  {
+    slug: "speed-optimization",
+    href: "/wordpress/speed-optimization",
+    lane: "wordpress",
+    linkLabel: "WordPress speed optimization",
+    eyebrow: "WordPress speed",
+    headline: "Slow WordPress site?",
+    headlineAccent: "Made fast, not just cached",
+    intro:
+      "WordPress speed optimization for sites that lose visitors and sales while pages load. I find what is actually slowing each page down and fix it, with before and after PageSpeed scores you can check yourself.",
+    priceFrom: "$250",
+    priceNote: "for a speed fix, with a free first check of your site before you pay anything.",
+    seoTitle: "WordPress Speed Optimization Service",
+    seoDescription:
+      "WordPress speed optimization: slow pages found and fixed, Core Web Vitals passed, before and after PageSpeed scores. Elementor and WooCommerce sites included.",
+    primaryCta: { label: "Get a free speed check", href: "/contact" },
+    audienceHeading: ["Sites that are", "losing visitors"],
+    audience: [
+      { title: "Online stores", text: "Product pages that take so long to show that shoppers leave before they buy." },
+      { title: "Service businesses", text: "Phones that should ring, on a homepage that loads too slowly on a phone." },
+      { title: "Blogs and publishers", text: "Posts weighed down by video players, ads and images nobody has seen yet." },
+      { title: "Search Console warnings", text: "Pages Google has flagged as slow, failing Core Web Vitals." },
+    ],
+    builds: [
+      { name: "A free first check", text: "I run PageSpeed on your key pages and tell you what is slowing them down, before any work starts." },
+      { name: "Images done properly", text: "Oversized images resized and served in modern formats, and the first one loaded first." },
+      { name: "Scripts on the click", text: "Video, podcast, chat and map widgets that load when someone uses them, not on every page view." },
+      { name: "Elementor and themes", text: "Heavy page builder layouts, loading screens and fonts trimmed without changing how the site looks." },
+      { name: "WooCommerce speed", text: "Product, cart and checkout pages made fast, with checkout tested so nothing breaks." },
+      { name: "Before and after report", text: "PageSpeed scores before and after on the same pages, so you can check the result yourself." },
+    ],
+    buildsHeading: ["What I fix", "and how"],
+    result: {
+      figure: "19.3s to 3.9s",
+      label: "for a product page to show on a phone",
+      text: "Tempe Trophy's WooCommerce product pages took 19 seconds to show on a phone. After the fix they show in under 4, the mobile PageSpeed score went from 27 to 84, and checkout works exactly as before.",
+      slug: "tempe-trophy",
+    },
+    proof: [
+      { slug: "tempe-trophy", note: "WooCommerce store: mobile PageSpeed 27 to 84, product pages from 19.3 s to 3.9 s." },
+      { slug: "saracens-solicitors", note: "London law firm with 237 slow pages in Search Console: homepage mobile score 36 to 53, blocking time 2,560 ms to 194 ms." },
+      { slug: "spirit-nomad", note: "Blog with video and podcast players: mobile score 46 to 69, page weight cut in half, no new plugin." },
+      { slug: "sparkora-cleaning", note: "Elementor site for a cleaning company: mobile score 49 to 85, desktop 67 to 98." },
+    ],
+    faq: [
+      {
+        q: "How much does WordPress speed optimization cost?",
+        a: "Speed fixes start at $250. I check your site for free first and tell you what it needs, so you know the price before anything starts.",
+      },
+      {
+        q: "Will you just install a caching plugin?",
+        a: "No. Caching helps, but it hides problems rather than fixing them. I find what is actually slow on each page, like oversized images, heavy scripts or a slow theme, and fix that.",
+      },
+      {
+        q: "Will my site look different afterwards?",
+        a: "No. The design stays the same. The work is in how the pages load, not how they look.",
+      },
+      {
+        q: "Can you speed up a WooCommerce store?",
+        a: "Yes. Product, cart and checkout pages are tested before and after, so the store gets faster and checkout keeps working.",
+      },
+      {
+        q: "What score will I get?",
+        a: "It depends on the site and its host. I show you real before and after PageSpeed scores on the same pages. This site scores 100 on mobile.",
+      },
+      {
+        q: "Do you fix Core Web Vitals warnings in Search Console?",
+        a: "Yes. Pages flagged as slow are fixed, then I ask Google to check them again.",
       },
     ],
   },
