@@ -9,6 +9,15 @@ const schema = z.object({
   service: z.string().trim().min(2).max(60),
   budget: z.string().trim().max(60).optional().or(z.literal("")),
   message: z.string().trim().min(20, "A couple of sentences helps me answer properly").max(3000),
+  heard: z.string().trim().max(60).optional().or(z.literal("")),
+  // Where the visit started, filled in by the page (see src/lib/first-touch.ts). All optional.
+  src_landing: z.string().max(300).optional(),
+  src_referrer: z.string().max(300).optional(),
+  utm_source: z.string().max(300).optional(),
+  utm_medium: z.string().max(300).optional(),
+  utm_campaign: z.string().max(300).optional(),
+  utm_content: z.string().max(300).optional(),
+  utm_term: z.string().max(300).optional(),
   // Spam traps: a field people cannot see, and the time the form was rendered.
   company_website: z.string().max(0).optional().or(z.literal("")),
   startedAt: z.coerce.number(),
@@ -50,6 +59,11 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
     return { ok: false, errors: { form: "The form is not set up yet. Please try again later." } };
   }
 
+  const utm = (["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const)
+    .filter((k) => data[k])
+    .map((k) => `${k}=${data[k]}`)
+    .join("  ");
+
   const lines = [
     `Name: ${data.name}`,
     `Email: ${data.email}`,
@@ -57,6 +71,12 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
     `Budget: ${data.budget || "not given"}`,
     "",
     data.message,
+    "",
+    "Where they came from",
+    `Heard about me: ${data.heard || "not given"}`,
+    `Arrived from: ${data.src_referrer || "no referrer (direct, app or private browsing)"}`,
+    `First page: ${data.src_landing || "unknown"}`,
+    `UTM tags: ${utm || "none"}`,
   ];
 
   try {

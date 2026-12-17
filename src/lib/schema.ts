@@ -16,6 +16,8 @@ const imagePath = z.string().regex(/^\/work\/[a-z0-9-]+\.(jpg|png|webp)$/);
 export const caseStudySchema = z
   .object({
     title: z.string().min(2),
+    // Search result title: what a buyer types, then the client. The page H1 and cards keep `title`.
+    seoTitle: z.string().min(10).max(60).optional(),
     client: z.string().min(2),
     lane: z.enum(LANES),
     // Display label on cards, e.g. "Accessibility" for remediation work in the WordPress lane.

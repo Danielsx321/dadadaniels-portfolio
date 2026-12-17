@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { sendEnquiry, type ContactState } from "@/actions/contact";
-import { budgets, services } from "@/content/contact";
+import { budgets, heardFrom, services } from "@/content/contact";
+import { readFirstTouch, trackConversion, UTM_KEYS } from "@/lib/first-touch";
 
 const initial: ContactState = { ok: false };
 
@@ -12,11 +13,27 @@ const field =
 export function ContactForm() {
   const [state, action, pending] = useActionState(sendEnquiry, initial);
   const startedAt = useRef<HTMLInputElement>(null);
+  const sourceFields = useRef<HTMLDivElement>(null);
 
-  // Set after mount so the value stays out of the server-rendered HTML.
+  // Set after mount so the values stay out of the server-rendered HTML.
   useEffect(() => {
     if (startedAt.current) startedAt.current.value = String(Date.now());
+    // Where the visit started (src/lib/first-touch.ts), sent with the enquiry.
+    const touch = readFirstTouch();
+    const box = sourceFields.current;
+    if (touch && box) {
+      const values: Record<string, string | undefined> = {
+        src_landing: touch.landing,
+        src_referrer: touch.referrer,
+        ...Object.fromEntries(UTM_KEYS.map((k) => [k, touch[k]])),
+      };
+      for (const input of box.querySelectorAll("input")) input.value = values[input.name] ?? "";
+    }
   }, []);
+
+  useEffect(() => {
+    if (state.ok) trackConversion("enquiry-sent");
+  }, [state.ok]);
 
   if (state.ok) {
     return (
@@ -33,6 +50,11 @@ export function ContactForm() {
   return (
     <form action={action} className="glass rounded-[22px] p-6 sm:p-8">
       <input ref={startedAt} type="hidden" name="startedAt" defaultValue="0" />
+      <div ref={sourceFields} hidden>
+        {["src_landing", "src_referrer", ...UTM_KEYS].map((k) => (
+          <input key={k} type="hidden" name={k} defaultValue="" />
+        ))}
+      </div>
       <div aria-hidden="true" className="absolute left-[-9999px]">
         <label htmlFor="company_website">Company website</label>
         <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
@@ -91,6 +113,22 @@ export function ContactForm() {
         </label>
         <textarea id="message" name="message" required rows={6} minLength={20} maxLength={3000} className={field} />
         {state.errors?.message && <span className="mt-1.5 block text-sm text-danger">{state.errors.message}</span>}
+      </p>
+
+      <p className="mt-5">
+        <label htmlFor="heard" className="text-sm text-muted">
+          How did you hear about me? <span className="text-subtle">(optional)</span>
+        </label>
+        <select id="heard" name="heard" defaultValue="" className={field}>
+          <option value="" className="bg-surface">
+            Prefer not to say
+          </option>
+          {heardFrom.map((h) => (
+            <option key={h} value={h} className="bg-surface">
+              {h}
+            </option>
+          ))}
+        </select>
       </p>
 
       {state.errors?.form && (

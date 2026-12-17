@@ -13,3 +13,6 @@ export const budgets = [
   "Monthly retainer",
   "Not sure yet",
 ] as const;
+
+/** Optional "How did you hear about me?" answers. */
+export const heardFrom = ["Google search", "Behance", "Upwork", "LinkedIn", "A referral", "Something else"] as const;

@@ -4,6 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
 import { JsonLd } from "@/components/seo/json-ld";
+import { laneLabels } from "@/lib/lanes";
 import type { CaseStudy as Study } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-url";
 
@@ -149,6 +150,13 @@ export function CaseStudy({ study, safe = false, next }: { study: Study; safe?: 
       {!safe && (
         <div className="mx-auto mt-16 max-w-[980px] text-center">
           <Button href="/contact">Start a similar project &rarr;</Button>
+          {study.lane !== "other" && (
+            <p className="mt-5 text-sm text-muted">
+              <Link href={`/${study.lane}`} className="underline decoration-glass-line underline-offset-4 hover:text-text">
+                More {laneLabels[study.lane]} work and prices &rarr;
+              </Link>
+            </p>
+          )}
         </div>
       )}
     </article>
