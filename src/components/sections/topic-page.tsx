@@ -66,7 +66,11 @@ export function TopicPage({ slug, children }: { slug: string; children?: React.R
 
       <section className="mx-auto max-w-site px-5 pb-28">
         <Reveal>
-          <SectionHeading eyebrow="What I build" title="Everything the site" accent="has to do" />
+          <SectionHeading
+            eyebrow="What I build"
+            title={topic.buildsHeading?.[0] ?? "Everything the site"}
+            accent={topic.buildsHeading?.[1] ?? "has to do"}
+          />
         </Reveal>
         <ul className="mt-12 grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
           {topic.builds.map((b, i) => (
@@ -95,12 +99,14 @@ export function TopicPage({ slug, children }: { slug: string; children?: React.R
               </div>
               <div>
                 <p className="text-lg leading-relaxed">{topic.result.text}</p>
-                <Link
-                  href={`/work/${topic.result.slug}`}
-                  className="mt-5 inline-block text-sm text-mint-ink underline decoration-mint-ink/40 underline-offset-4 hover:decoration-mint-ink"
-                >
-                  Read the project &rarr;
-                </Link>
+                {topic.result.slug && (
+                  <Link
+                    href={`/work/${topic.result.slug}`}
+                    className="mt-5 inline-block text-sm text-mint-ink underline decoration-mint-ink/40 underline-offset-4 hover:decoration-mint-ink"
+                  >
+                    Read the project &rarr;
+                  </Link>
+                )}
               </div>
             </div>
           </Reveal>
