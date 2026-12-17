@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/button";
 import { getLane, type LaneContent } from "@/content/lanes";
 import { getByLane } from "@/lib/content";
 import { reviewsFor } from "@/content/reviews";
+import { topicsForLane } from "@/content/topics";
 import { CtaBlock } from "./cta-block";
 import { EventSpotlight } from "./event-spotlight";
 import { FaqBlock } from "./faq-block";
 import { ReviewBlock } from "./review-block";
 import { SectionHeading } from "./section-heading";
+import { TopicLinks } from "./topic-page";
 
 export function LanePage({ slug }: { slug: LaneContent["slug"] }) {
   const lane = getLane(slug);
@@ -29,6 +31,9 @@ export function LanePage({ slug }: { slug: LaneContent["slug"] }) {
             <span className="rounded-full border border-glass-line bg-glass px-4 py-3 text-sm text-muted">
               Starts at <b className="font-semibold text-text">{lane.priceFrom}</b>
             </span>
+          </div>
+          <div className="mt-6">
+            <TopicLinks items={topicsForLane(slug)} label="Specialist page:" />
           </div>
         </div>
       </section>

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
 import { JsonLd } from "@/components/seo/json-ld";
 import { laneLabels } from "@/lib/lanes";
+import { topicsForStudy } from "@/content/topics";
+import { TopicLinks } from "@/components/sections/topic-page";
 import type { CaseStudy as Study } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-url";
 
@@ -157,6 +159,9 @@ export function CaseStudy({ study, safe = false, next }: { study: Study; safe?: 
               </Link>
             </p>
           )}
+          <div className="mt-3">
+            <TopicLinks items={topicsForStudy(study.slug)} label="Related:" />
+          </div>
         </div>
       )}
     </article>

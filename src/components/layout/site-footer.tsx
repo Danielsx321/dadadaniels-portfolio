@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Monogram } from "@/components/brand/monogram";
 import { mainNav, site } from "@/content/site";
+import { topics } from "@/content/topics";
 
 export function SiteFooter() {
   return (
@@ -15,6 +16,13 @@ export function SiteFooter() {
             <li key={item.href}>
               <Link href={item.href} className="hover:text-text">
                 {item.label}
+              </Link>
+            </li>
+          ))}
+          {topics.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="hover:text-text">
+                {t.linkLabel}
               </Link>
             </li>
           ))}
