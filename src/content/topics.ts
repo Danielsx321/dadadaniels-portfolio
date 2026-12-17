@@ -262,6 +262,78 @@ export const topics: TopicContent[] = [
       },
     ],
   },
+  {
+    slug: "hacked-site-repair",
+    href: "/wordpress/hacked-site-repair",
+    lane: "wordpress",
+    linkLabel: "Hacked WordPress site repair",
+    eyebrow: "Hacked site repair",
+    headline: "Hacked WordPress site?",
+    headlineAccent: "Cleaned, cleared and locked down",
+    intro:
+      "Malware removal and repair for WordPress sites that redirect visitors, show spam in Google or carry a browser warning. I clean it, find how they got in, close it, and get the warnings taken down.",
+    priceFrom: "$250",
+    priceNote: "for a cleanup, with a written report of what was found and fixed.",
+    seoTitle: "Hacked WordPress Site Repair and Malware Removal",
+    seoDescription:
+      "Hacked WordPress site repair: malware removed, redirects and spam pages cleaned, blocklist and browser warnings cleared, and the way in closed so it stays clean.",
+    primaryCta: { label: "Get help with a hacked site", href: "/contact" },
+    audienceHeading: ["Signs your site", "has been hacked"],
+    audience: [
+      { title: "Visitors get sent elsewhere", text: "The site redirects people to spam, scam or gambling pages, often only on phones or from Google." },
+      { title: "Spam pages in Google", text: "Search results show pages you never made, in other languages or selling things you do not sell." },
+      { title: "Warnings and blocks", text: "Browsers, antivirus tools or Google show a red warning instead of your site." },
+      { title: "Strange admins or files", text: "Admin users nobody added, plugins you do not recognise, or a host that has suspended the site." },
+    ],
+    builds: [
+      { name: "Malware removed", text: "Infected files, hidden redirect code, backdoors and fake admin users found and taken out." },
+      { name: "Spam pages cleaned up", text: "Spam posts and pages removed, and Google shown they are gone so they drop out of search." },
+      { name: "Warnings cleared", text: "Blocklist and browser warnings taken down, vendor by vendor, until the site is listed as safe." },
+      { name: "The way in closed", text: "Outdated and unsafe plugins replaced, logins tightened and the hole they used shut." },
+      { name: "A plain report", text: "What happened, what I did and what to watch for, written so you can understand it." },
+      { name: "Care after the cleanup", text: "Updates, backups and security checks each month, so it stays clean." },
+    ],
+    buildsHeading: ["What the cleanup", "covers"],
+    result: {
+      figure: "10,614 to 0",
+      label: "spam posts live on a hacked store",
+      text: "An old break-in had left Goali's Gourmet with over 10,000 spam posts in its sitemap, and no US address could check out. I removed the spam, took out 11 unused or vulnerable plugins, fixed checkout and tested the store end to end.",
+      slug: "goali-chips",
+    },
+    proof: [
+      { slug: "goali-chips", note: "WooCommerce store: 10,614 spam posts removed, 11 risky plugins gone, US checkout working again." },
+      { slug: "care-services-phishing-cleanup", note: "Hidden redirect code the host's scan missed: found, removed, and 17 of 18 vendors and blocklists cleared." },
+      { slug: "jdi-windows", note: "Antivirus tools blocking the homepage: site proved clean and every vendor cleared, 2 of 92 to 0 of 92." },
+      { slug: "sailing-polynesia", note: "Webshell found on an inherited site: cleaned, upgraded and made lighter." },
+      { slug: "robbins-foundation", note: "Malware cleaned, then the Google Ads landing pages sped up without losing tracking." },
+    ],
+    faq: [
+      {
+        q: "How much does a hacked site cleanup cost?",
+        a: "Cleanups start at $250. Bigger infections, or sites with spam pages to clear from Google, are quoted after a first look.",
+      },
+      {
+        q: "How fast can you start?",
+        a: "I reply within 24 hours on weekdays, and small cleanups are done within 24 to 72 hours.",
+      },
+      {
+        q: "Will I lose my content?",
+        a: "No. Your pages, posts, products and orders stay. Only the malicious code, files and users are removed, and a backup is taken first.",
+      },
+      {
+        q: "Can you remove the warning in Google or my antivirus?",
+        a: "Yes. Once the site is clean I ask each vendor that flagged it to review it again, and follow up until it is cleared.",
+      },
+      {
+        q: "How do I stop it happening again?",
+        a: "I close the way they got in, remove unsafe plugins and tighten logins. A monthly care plan keeps everything updated and checked after that.",
+      },
+      {
+        q: "Will you tell me what happened?",
+        a: "Yes. You get a written report of what was found, what I did and what to watch for.",
+      },
+    ],
+  },
 ];
 
 export function getTopic(slug: string): TopicContent {
