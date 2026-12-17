@@ -22,8 +22,10 @@ export type TopicContent = {
   seoDescription: string;
   audience: { title: string; text: string }[];
   builds: { name: string; text: string }[];
+  /** Heading for the builds grid, as [title, accent]. */
+  buildsHeading?: [string, string];
   /** A measured result, shown as a callout. Only numbers with a written source. */
-  result?: { figure: string; label: string; text: string; slug: string };
+  result?: { figure: string; label: string; text: string; slug?: string };
   proof: { slug: string; note: string }[];
   faq: { q: string; a: string }[];
 };
@@ -105,6 +107,83 @@ export const topics: TopicContent[] = [
       {
         q: "Can you help people find us on Google?",
         a: "Yes. Page titles written around what supporters search for, and old domains moved over without losing visitors. For one charity, clicks from volunteer searches went from 4 to 34 over 28 days.",
+      },
+    ],
+  },
+  {
+    slug: "fundraising-events",
+    href: "/event-tech/fundraising-events",
+    lane: "event-tech",
+    linkLabel: "Charity event ticketing",
+    eyebrow: "Fundraising events",
+    headline: "Charity event ticketing",
+    headlineAccent: "you own",
+    intro:
+      "Ticketing and registration for galas, benefit concerts and fundraisers, sold from your own website. Ticket tiers, tables, donations at checkout and QR check-in at the door, with the fees staying with your cause instead of a platform.",
+    priceFrom: "$800",
+    priceNote: "per event system, scoped in fixed milestones.",
+    seoTitle: "Charity and Fundraising Event Ticketing You Own",
+    seoDescription:
+      "Ticketing for galas, benefit concerts and fundraisers on your own site: ticket tiers, tables, donations at checkout and QR check-in, without platform fees.",
+    audience: [
+      { title: "Galas and dinners", text: "Seats, tables and sponsor packages sold in one checkout." },
+      { title: "Benefit concerts", text: "General and VIP tickets for a show that raises money." },
+      { title: "Community events", text: "Yearly events your team can update each year without a developer." },
+      { title: "Raffles", text: "Raffle entries sold alongside tickets, all in one checkout." },
+    ],
+    builds: [
+      { name: "Ticket tiers and tables", text: "General, VIP, early bird and full tables, each with its own price and limit." },
+      { name: "Donations at checkout", text: "Guests add a gift while they buy, or give even if they cannot come." },
+      { name: "Sponsor packages", text: "Sponsorship levels on the site, with logos shown on every page." },
+      { name: "Guest lists", text: "Names, meal choices and table plans in one list your team can export." },
+      {
+        name: "QR check-in at the door",
+        text: "Every ticket carries a QR code your volunteers scan on a phone, with a live count of who has arrived.",
+      },
+      {
+        name: "Fees kept by your cause",
+        text: "Tickets sold from your own website, so you pay only the card fee instead of a platform cut on every ticket.",
+      },
+    ],
+    buildsHeading: ["Everything the night", "needs"],
+    result: {
+      figure: "10,000+",
+      label: "people checked in through one QR system",
+      text: "One event ran 15 scanners at the door on a WordPress QR check-in system. I found and fixed a 16 second database slowdown that would have stopped the queue. Fundraising events get the same kind of setup, sized for 100 to 5,000 guests.",
+    },
+    proof: [
+      {
+        slug: "chanukah-in-frisco",
+        note: "A yearly community concert at The Star: ticket checkout on the site, sponsors, and updates done each year without code.",
+      },
+      { slug: "ticketmonsterz", note: "Organizers list events and sell tickets direct, without a ticketing platform taking a cut." },
+      { slug: "cphnights", note: "Night Passes and VIP tickets sold from the organizer's own website." },
+      { slug: "pptm-events", note: "Event submissions and listings for a Miami events publication." },
+    ],
+    faq: [
+      {
+        q: "Why not just use a ticketing platform?",
+        a: "A platform takes a fee on every ticket, and often from the donor too. Selling from your own site keeps that money with your cause, and the guest list stays yours.",
+      },
+      {
+        q: "Can guests donate when they buy a ticket?",
+        a: "Yes. A donation can be added at checkout, and people who cannot attend can still give on the same page.",
+      },
+      {
+        q: "Can we sell tables and sponsor packages?",
+        a: "Yes. Full tables, single seats and sponsorship levels can all sit in one checkout, each with its own price and limit.",
+      },
+      {
+        q: "How does check-in work on the night?",
+        a: "Every ticket has a QR code. Volunteers scan it on a phone at the door, and you see a live count of who has arrived.",
+      },
+      {
+        q: "What event sizes do you build for?",
+        a: "Events from 100 to 5,000 guests.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "Event systems start at $800 and are scoped per event, in fixed milestones, so you know each price before the work starts.",
       },
     ],
   },

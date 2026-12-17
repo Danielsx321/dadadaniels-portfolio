@@ -9,6 +9,7 @@ import { topicsForLane } from "@/content/topics";
 import { CtaBlock } from "./cta-block";
 import { EventSpotlight } from "./event-spotlight";
 import { FaqBlock } from "./faq-block";
+import { QrCheckin } from "./qr-checkin";
 import { ReviewBlock } from "./review-block";
 import { SectionHeading } from "./section-heading";
 import { TopicLinks } from "./topic-page";
@@ -56,6 +57,10 @@ export function LanePage({ slug }: { slug: LaneContent["slug"] }) {
           ))}
         </ul>
       </section>
+
+      {slug === "event-tech" && (
+        <QrCheckin link={{ href: "/event-tech/fundraising-events", label: "Running a fundraiser? See charity event ticketing" }} />
+      )}
 
       {studies.length > 0 && (
         <section className="mx-auto max-w-site px-5 pb-28">
