@@ -37,7 +37,7 @@ export function TopicPage({ slug, children }: { slug: string; children?: React.R
             intro={topic.intro}
           />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button href="/contact">Get a quote &rarr;</Button>
+            <Button href={topic.primaryCta?.href ?? "/contact"}>{topic.primaryCta?.label ?? "Get a quote"} &rarr;</Button>
             <Button href="/contact#book" variant="ghost">
               Book a 30 min call
             </Button>
@@ -50,7 +50,11 @@ export function TopicPage({ slug, children }: { slug: string; children?: React.R
 
       <section className="mx-auto max-w-site px-5 pb-28">
         <Reveal>
-          <SectionHeading eyebrow="Who it is for" title="Built for" accent="people doing good work" />
+          <SectionHeading
+            eyebrow="Who it is for"
+            title={topic.audienceHeading?.[0] ?? "Built for"}
+            accent={topic.audienceHeading?.[1] ?? "people doing good work"}
+          />
         </Reveal>
         <ul className="mt-12 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {topic.audience.map((a, i) => (
