@@ -3,6 +3,8 @@ import { GlowCard } from "@/components/motion/glow-card";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/components/ui/cn";
 import { lanes } from "@/content/lanes";
+import { topics } from "@/content/topics";
+import { TopicLinks } from "./topic-page";
 import { SectionHeading } from "./section-heading";
 
 export function ServicesBento() {
@@ -65,6 +67,9 @@ export function ServicesBento() {
             </Reveal>
           );
         })}
+      </div>
+      <div className="mt-8 text-center">
+        <TopicLinks items={topics} label="Built for one kind of client:" />
       </div>
     </section>
   );

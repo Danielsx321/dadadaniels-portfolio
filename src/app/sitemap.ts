@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { lanes } from "@/content/lanes";
+import { topics } from "@/content/topics";
 import { getCaseStudies } from "@/lib/content";
 import { siteUrl } from "@/lib/site-url";
 
@@ -7,7 +8,7 @@ import { siteUrl } from "@/lib/site-url";
 // No lastModified: the build time would tell Google every page changed on every deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl().origin;
-  const pages = ["", "/work", "/about", "/contact", ...lanes.map((l) => l.href)];
+  const pages = ["", "/work", "/about", "/contact", ...lanes.map((l) => l.href), ...topics.map((t) => t.href)];
   return [
     ...pages.map((path) => ({
       url: `${base}${path}`,
